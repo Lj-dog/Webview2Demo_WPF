@@ -100,6 +100,11 @@ public partial class WindowDownloadPdfView : UserControl, IDisposable
         {
             // 策略 3：交给操作系统默认浏览器打开（外链常见做法）
             e.Handled = true;
+            if (e.Uri.Contains(WebView2EnvironmentManager.VirtualHostName, StringComparison.OrdinalIgnoreCase))
+            {
+                Log("提示：https://appassets.example 仅在当前应用内虚拟映射有效，外部浏览器无法解析；请点击网页中的紫色「外部链接」按钮测试策略 3。");
+                return;
+            }
             try
             {
                 Process.Start(new ProcessStartInfo(e.Uri) { UseShellExecute = true });
@@ -183,6 +188,11 @@ public partial class WindowDownloadPdfView : UserControl, IDisposable
     private void BtnOpenOutput_Click(object sender, RoutedEventArgs e)
     {
         Process.Start(new ProcessStartInfo("explorer.exe", _outputFolder) { UseShellExecute = true });
+    }
+
+    private void BtnResetPage_Click(object sender, RoutedEventArgs e)
+    {
+        Browser.CoreWebView2?.Navigate(WebView2EnvironmentManager.GetVirtualAssetUrl("window-download.html"));
     }
 
     private void Log(string msg)

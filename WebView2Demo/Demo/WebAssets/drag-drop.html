@@ -37,13 +37,22 @@
     const hint = document.getElementById('modeHint');
     const webResult = document.getElementById('webResult');
 
-    window.setDragInterceptMode = function (enabled) {
-      interceptEnabled = enabled;
-      zone.classList.toggle('pitfall', !enabled);
-      hint.textContent = enabled
-        ? '当前模式：安全拦截 + postMessageWithAdditionalObjects 传递真实路径给 C#'
-        : '当前模式：【坑复现】未阻止默认 drop 行为！拖入 TXT/图片会直接覆盖整个当前页面！';
-      hint.style.color = enabled ? '#1e40af' : '#b91c1c';
+    window.setDragInterceptMode = function (mode) {
+      // 兼容布尔值或三态字符串 ('smart' | 'disable' | 'pitfall')
+      const normalized = mode === true ? 'smart' : mode === false ? 'pitfall' : mode;
+      interceptEnabled = normalized === 'smart';
+      zone.classList.toggle('pitfall', normalized === 'pitfall');
+
+      if (normalized === 'disable') {
+        hint.textContent = '当前模式：【解法 A】AllowExternalDrop = false，外部文件已禁止拖入 WebView2';
+        hint.style.color = '#475569';
+      } else if (normalized === 'smart') {
+        hint.textContent = '当前模式：【推荐解法】安全拦截 + postMessageWithAdditionalObjects 传递真实路径给 C#';
+        hint.style.color = '#1e40af';
+      } else {
+        hint.textContent = '当前模式：【坑复现】未阻止默认 drop 行为！拖入 TXT/图片会直接覆盖整个当前页面！';
+        hint.style.color = '#b91c1c';
+      }
     };
 
     window.addEventListener('dragover', (e) => {

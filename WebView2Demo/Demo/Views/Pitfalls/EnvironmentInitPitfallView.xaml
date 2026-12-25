@@ -17,7 +17,7 @@
             </StackPanel>
         </Border>
 
-        <Border Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
+        <Border Grid.Row="1" Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
             <WrapPanel>
                 <Button Content="复现坑 A：只读目录无权限 (Program Files)" Style="{StaticResource DangerButtonStyle}" Margin="0,0,8,6" Click="BtnPitfallPermission_Click" />
                 <Button Content="复现坑 B：同目录不同 EnvironmentOptions 冲突" Style="{StaticResource DangerButtonStyle}" Margin="0,0,8,6" Click="BtnPitfallEnvMismatch_Click" />

@@ -18,7 +18,7 @@
             </StackPanel>
         </Border>
 
-        <Border Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
+        <Border Grid.Row="1" Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
             <WrapPanel VerticalAlignment="Center">
                 <TextBox x:Name="TxtPayload" Style="{StaticResource InputBoxStyle}" Width="240" Margin="0,0,8,0"
                          Text="来自 WPF 桌面端的数据包" />

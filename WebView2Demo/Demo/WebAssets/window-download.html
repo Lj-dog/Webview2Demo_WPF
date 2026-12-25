@@ -20,8 +20,9 @@
   <div class="box">
     <h2>1. 触发新窗口请求（NewWindowRequested）</h2>
     <div class="row">
-      <a class="btn" href="https://appassets.example/interop.html" target="_blank">target="_blank" 打开离线页</a>
-      <button onclick="window.open('https://appassets.example/spa-app.html', '_blank', 'width=860,height=600')">window.open() 打开子页</button>
+      <a class="btn" href="https://appassets.example/interop.html" target="_blank">target="_blank" 打开离线页（测策略 1 / 2）</a>
+      <button onclick="window.open('https://appassets.example/basic-nav.html', '_blank', 'width=860,height=600')">window.open() 打开基础页（测策略 1 / 2）</button>
+      <a class="btn" style="background:#7c3aed;" href="https://learn.microsoft.com/microsoft-edge/webview2/" target="_blank">外部链接（专测策略 3：系统默认浏览器打开）</a>
     </div>
   </div>
 

@@ -19,7 +19,7 @@
         </Border>
 
         <!-- 方案切换控制条 -->
-        <Border Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
+        <Border Grid.Row="1" Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
             <StackPanel>
                 <WrapPanel VerticalAlignment="Center">
                     <RadioButton x:Name="RbPitfall" Content="0. 【坑复现】标准 WebView2 + WPF 浮层" GroupName="AirspaceMode" IsChecked="True" Margin="0,0,14,0" VerticalAlignment="Center" Checked="ModeRadio_Checked" />
@@ -59,7 +59,7 @@
                     <Border.RenderTransform>
                         <RotateTransform x:Name="CompRotate" Angle="0" />
                     </Border.RenderTransform>
-                    <wv2:WebView2CompositionControl x:Name="CompWebView" />
+                    <wv2:WebView2CompositionControl x:Name="CompWebView" SizeChanged="CompWebView_SizeChanged" />
                 </Border>
 
                 <!-- 故意横跨边缘与 WebView2 内部的 WPF 浮层：在模式 0 下会被 WebView2 截断，在模式 1 下完整浮在上方 -->

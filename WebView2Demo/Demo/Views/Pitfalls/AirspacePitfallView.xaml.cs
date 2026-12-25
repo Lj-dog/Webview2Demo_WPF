@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Demo.Controls;
 using Demo.Services;
@@ -125,13 +126,14 @@ public partial class AirspacePitfallView : UserControl, IDisposable
         }
 
         _modalOpen = true;
+        BtnToggleModal.Content = "关闭 WPF 模态遮罩弹窗";
 
         if (RbPitfall.IsChecked == true)
         {
             TxtModalTitle.Text = "【坑复现】我被标准 WebView2 遮住了！";
             TxtModalDesc.Text = "此时标准 WebView2 盖住了模态框中间区域，你只能看到 WebView2 外围一圈灰黑背景。";
             WpfModalOverlay.Visibility = Visibility.Visible;
-            Log("[坑复现] 打开了同窗口 WPF 模态框，但被标准 WebView2 (HwndHost) 死死盖在下面！");
+            Log("[坑复现] 打开了同窗口 WPF 模态框，但被标准 WebView2 盖在下面（中间按钮点不到，请再点上方「关闭 WPF 模态遮罩弹窗」按钮收起）。");
         }
         else if (RbComposition.IsChecked == true)
         {
@@ -175,6 +177,7 @@ public partial class AirspacePitfallView : UserControl, IDisposable
     private void CloseAllModals()
     {
         _modalOpen = false;
+        BtnToggleModal.Content = "打开 / 关闭 WPF 模态遮罩弹窗";
         WpfModalOverlay.Visibility = Visibility.Collapsed;
         _popupHelper?.Close();
 
@@ -202,6 +205,12 @@ public partial class AirspacePitfallView : UserControl, IDisposable
 
         CompHostBorder.Opacity = SldOpacity.Value;
         CompRotate.Angle = SldAngle.Value;
+    }
+
+    private void CompWebView_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
+        CompWebView.Clip = new RectangleGeometry(new Rect(0, 0, e.NewSize.Width, e.NewSize.Height), 15, 15);
     }
 
     private void Log(string msg)

@@ -18,7 +18,7 @@
             </StackPanel>
         </Border>
 
-        <Border Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
+        <Border Grid.Row="1" Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
             <WrapPanel VerticalAlignment="Center">
                 <RadioButton x:Name="RbNaiveTab" Content="【坑复现】原生 TabControl (切 Tab 会重载重置)" GroupName="TabMode" IsChecked="True" Margin="0,0,14,0" VerticalAlignment="Center" Checked="TabMode_Checked" />
                 <RadioButton x:Name="RbKeepAliveTab" Content="【最佳实践】保活容器 (Visibility 切换状态不丢)" GroupName="TabMode" Margin="0,0,14,0" VerticalAlignment="Center" Checked="TabMode_Checked" />
@@ -30,6 +30,8 @@
 
         <!-- 模式对比容器 -->
         <Grid Grid.Row="2" Margin="0,0,0,8">
+            <!-- 隐藏的 1x1 宿主，用于规范测试临时 WebView2 实例创建与 Dispose -->
+            <Grid x:Name="DisposeTempHost" Width="1" Height="1" Opacity="0.01" IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Top" />
             <!-- 坑复现：原生 TabControl，每次切换 SelectionChanged 都重建 Content（模拟 ContentTemplate 卸载重建行为） -->
             <Border x:Name="NaiveTabPanel" Style="{StaticResource DemoCardStyle}" Padding="8">
                 <TabControl x:Name="NaiveTabControl" SelectionChanged="NaiveTabControl_SelectionChanged">

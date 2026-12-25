@@ -146,23 +146,28 @@ public partial class TabLifecyclePitfallView : UserControl, IDisposable
     private async void BtnTestDispose_Click(object sender, RoutedEventArgs e)
     {
         var before = WebView2EnvironmentManager.GetWebView2ProcessCount();
-        var temp = new WebView2 { Width = 1, Height = 1, Visibility = Visibility.Hidden };
+        var temp = new WebView2();
+        DisposeTempHost.Children.Add(temp);
         try
         {
             var env = await WebView2EnvironmentManager.GetSharedEnvironmentAsync();
             await temp.EnsureCoreWebView2Async(env);
-            temp.CoreWebView2.Navigate("about:blank");
+            WebView2EnvironmentManager.MapVirtualHost(temp.CoreWebView2);
+            temp.CoreWebView2.Navigate(WebView2EnvironmentManager.GetVirtualAssetUrl("tab-state.html?name=Temp"));
+            await Task.Delay(500);
             var during = WebView2EnvironmentManager.GetWebView2ProcessCount();
 
-            // 规范销毁：解除事件订阅 -> 调用 Dispose()
+            // 规范销毁：从视觉树移除 -> 解除事件订阅 -> 调用 Dispose()
+            DisposeTempHost.Children.Remove(temp);
             temp.Dispose();
-            await Task.Delay(300);
+            await Task.Delay(800);
             var after = WebView2EnvironmentManager.GetWebView2ProcessCount();
             Log($"[Dispose 规范测试] 创建前进程={before}, 创建后={during}, Dispose 后={after}。提示：未调用 Dispose 时会泄漏渲染进程与句柄！");
             UpdateProcessCount();
         }
         catch (Exception ex)
         {
+            DisposeTempHost.Children.Remove(temp);
             temp.Dispose();
             Log($"测试异常: {ex.Message}");
         }

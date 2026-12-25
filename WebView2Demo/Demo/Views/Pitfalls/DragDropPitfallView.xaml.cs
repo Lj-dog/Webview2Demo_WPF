@@ -60,14 +60,15 @@ public partial class DragDropPitfallView : UserControl, IDisposable
         if (RbDisableDrop.IsChecked == true)
         {
             Browser.AllowExternalDrop = false;
+            await Browser.CoreWebView2.ExecuteScriptAsync("window.setDragInterceptMode && window.setDragInterceptMode('disable')");
             Log("[解法 A] 已设置 Browser.AllowExternalDrop = false，现在外部文件无法拖入 WebView2。");
             return;
         }
 
         Browser.AllowExternalDrop = true;
-        var intercept = RbSmartDrop.IsChecked == true;
-        await Browser.CoreWebView2.ExecuteScriptAsync($"window.setDragInterceptMode && window.setDragInterceptMode({(intercept ? "true" : "false")})");
-        Log(intercept
+        var mode = RbSmartDrop.IsChecked == true ? "smart" : "pitfall";
+        await Browser.CoreWebView2.ExecuteScriptAsync($"window.setDragInterceptMode && window.setDragInterceptMode('{mode}')");
+        Log(mode == "smart"
             ? "[推荐解法] 前端 preventDefault + postMessageWithAdditionalObjects -> C# 直接读取 CoreWebView2File.Path！"
             : "[坑复现] 前端未拦截 drop 默认行为！现在拖入 TXT/图片会直接导航打开文件并覆盖本页（可点右上角「回到拖拽测试页」恢复）。");
     }

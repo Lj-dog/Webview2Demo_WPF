@@ -18,7 +18,7 @@
             </StackPanel>
         </Border>
 
-        <Border Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
+        <Border Grid.Row="1" Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
             <WrapPanel VerticalAlignment="Center">
                 <CheckBox x:Name="ChkInterceptApi" Content="拦截 /api/system-info 并由 C# 构造 JSON 响应" IsChecked="True" Margin="0,0,16,0" VerticalAlignment="Center" />
                 <CheckBox x:Name="ChkBlockSecret" Content="拦截 /blocked/* 并返回 403 Forbidden" IsChecked="True" Margin="0,0,16,0" VerticalAlignment="Center" />

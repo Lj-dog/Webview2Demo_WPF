@@ -21,7 +21,7 @@
         </Border>
 
         <!-- 导航控制条 -->
-        <Border Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
+        <Border Grid.Row="1" Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
             <DockPanel LastChildFill="True">
                 <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Margin="0,0,8,0">
                     <Button x:Name="BtnBack" Content="← 后退" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,0" Click="BtnBack_Click" />
@@ -44,7 +44,7 @@
         </Border>
 
         <!-- 生产环境 Settings 开关 -->
-        <Border Style="{StaticResource DemoCardStyle}" Padding="10,8" Margin="0,0,0,8">
+        <Border Grid.Row="2" Style="{StaticResource DemoCardStyle}" Padding="10,8" Margin="0,0,0,8">
             <WrapPanel VerticalAlignment="Center">
                 <TextBlock Text="CoreWebView2.Settings 实时开关：" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0" />
                 <CheckBox x:Name="ChkDevTools" Content="允许 DevTools (F12)" IsChecked="True" Margin="0,0,14,0" VerticalAlignment="Center" Click="SettingCheckBox_Changed" />

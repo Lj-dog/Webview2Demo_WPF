@@ -33,7 +33,7 @@ public sealed class MvvmWebViewModel : ViewModelBase
 
         NavigateSpaCommand = new RelayCommand(() =>
         {
-            TargetUrl = WebView2EnvironmentManager.GetVirtualAssetUrl("spa-app.html");
+            TargetUrl = WebView2EnvironmentManager.GetVirtualAssetUrl("basic-nav.html");
             AppendLog($"[VM] 修改 TargetUrl -> {TargetUrl}");
         });
 

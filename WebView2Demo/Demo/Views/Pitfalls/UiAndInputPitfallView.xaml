@@ -18,7 +18,7 @@
             </StackPanel>
         </Border>
 
-        <Border Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
+        <Border Grid.Row="1" Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
             <WrapPanel VerticalAlignment="Center">
                 <CheckBox x:Name="ChkDarkBg" Content="修复白屏（DefaultBackgroundColor = #0F172A）" IsChecked="True" Margin="0,0,14,0" VerticalAlignment="Center" />
                 <Button Content="重建 WebView2 对比加载闪烁" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,14,0" Click="BtnRecreate_Click" />

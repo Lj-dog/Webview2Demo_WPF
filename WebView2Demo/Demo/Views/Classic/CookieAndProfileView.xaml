@@ -18,7 +18,7 @@
             </StackPanel>
         </Border>
 
-        <Border Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
+        <Border Grid.Row="1" Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
             <WrapPanel VerticalAlignment="Center">
                 <TextBlock Text="SSO Token：" VerticalAlignment="Center" Margin="0,0,6,0" FontWeight="SemiBold" />
                 <TextBox x:Name="TxtSsoToken" Style="{StaticResource InputBoxStyle}" Width="190" Margin="0,0,8,0"

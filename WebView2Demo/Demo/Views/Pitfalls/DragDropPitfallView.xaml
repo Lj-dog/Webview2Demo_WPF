@@ -18,7 +18,7 @@
             </StackPanel>
         </Border>
 
-        <Border Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
+        <Border Grid.Row="1" Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
             <WrapPanel VerticalAlignment="Center">
                 <RadioButton x:Name="RbSmartDrop" Content="【推荐解法】拦截默认跳转 + 获取真实路径 (CoreWebView2File.Path)" GroupName="DropMode" IsChecked="True" Margin="0,0,14,0" VerticalAlignment="Center" Checked="DropMode_Checked" />
                 <RadioButton x:Name="RbDisableDrop" Content="【解法 A】AllowExternalDrop = false 禁止外部拖入" GroupName="DropMode" Margin="0,0,14,0" VerticalAlignment="Center" Checked="DropMode_Checked" />

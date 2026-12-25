@@ -42,7 +42,7 @@ public partial class BasicNavigationView : UserControl, IDisposable
             ApplySettings();
             LoadingMask.Visibility = Visibility.Collapsed;
 
-            var initialUrl = WebView2EnvironmentManager.GetVirtualAssetUrl("spa-app.html");
+            var initialUrl = WebView2EnvironmentManager.GetVirtualAssetUrl("basic-nav.html");
             TxtUrl.Text = initialUrl;
             core.Navigate(initialUrl);
             Log($"初始化完成 (BrowserProcessId={core.BrowserProcessId})，已导航到 {initialUrl}");
@@ -92,7 +92,7 @@ public partial class BasicNavigationView : UserControl, IDisposable
     private void SettingCheckBox_Changed(object sender, RoutedEventArgs e)
     {
         ApplySettings();
-        Log("已实时更新 CoreWebView2.Settings 配置（可在网页中右键或按 F12 验证生效）。");
+        Log($"已更新 Settings -> DevTools={ChkDevTools.IsChecked == true}, ContextMenu={ChkContextMenu.IsChecked == true}, Zoom={ChkZoom.IsChecked == true}, StatusBar={ChkStatusBar.IsChecked == true}, BrowserKeys={ChkKeys.IsChecked == true}");
     }
 
     private void NavigateCurrentUrl()
@@ -135,6 +135,7 @@ public partial class BasicNavigationView : UserControl, IDisposable
             <h2 style='color:#1d4ed8;'>NavigateToString 动态 HTML 渲染示例</h2>
             <p>生成时间：{DateTime.Now:yyyy-MM-dd HH:mm:ss}</p>
             <p>适合用于快速预览 Markdown 转换结果、邮件正文、简单本地报告（注意内容上限约 2MB，大页面请改用虚拟主机映射）。</p>
+            <p><a href='https://appassets.example/basic-nav.html'>点击返回基础导航测试页</a></p>
             </body></html>
             """;
         Browser.NavigateToString(html);

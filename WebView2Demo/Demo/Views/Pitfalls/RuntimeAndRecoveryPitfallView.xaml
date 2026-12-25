@@ -19,7 +19,7 @@
         </Border>
 
         <!-- Runtime 自检 + 崩溃控制 -->
-        <Border Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
+        <Border Grid.Row="1" Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
             <StackPanel>
                 <WrapPanel VerticalAlignment="Center">
                     <TextBlock x:Name="TxtRuntimeStatus" FontWeight="SemiBold" Foreground="{StaticResource SuccessBrush}" VerticalAlignment="Center" Margin="0,0,16,0" />

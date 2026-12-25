@@ -8,7 +8,7 @@ namespace Demo.Views.Pitfalls;
 public partial class RuntimeAndRecoveryPitfallView : UserControl, IDisposable
 {
     private bool _disposed;
-    private readonly string _homeUrl = WebView2EnvironmentManager.GetVirtualAssetUrl("spa-app.html");
+    private readonly string _homeUrl = WebView2EnvironmentManager.GetVirtualAssetUrl("runtime-recovery.html");
 
     public RuntimeAndRecoveryPitfallView()
     {
@@ -56,6 +56,8 @@ public partial class RuntimeAndRecoveryPitfallView : UserControl, IDisposable
             e.ProcessFailedKind == CoreWebView2ProcessFailedKind.RenderProcessUnresponsive)
         {
             TxtCrashDetail.Text = $"{detail}（{(ChkAutoRecover.IsChecked == true ? "1.5 秒后自动恢复..." : "已暂停自动恢复，请手动点击恢复")}）";
+            // 隐藏标准 WebView2 避免空域挡住 WPF 崩溃提示遮罩
+            Browser.Visibility = Visibility.Collapsed;
             CrashOverlay.Visibility = Visibility.Visible;
 
             if (ChkAutoRecover.IsChecked == true)
@@ -69,6 +71,7 @@ public partial class RuntimeAndRecoveryPitfallView : UserControl, IDisposable
         {
             // Browser 主进程崩溃时当前 CoreWebView2 已失效，需释放并重建整个 WebView2 控件
             TxtCrashDetail.Text = $"{detail}（Browser 主进程退出，需重建 WebView2 控件实例）";
+            Browser.Visibility = Visibility.Collapsed;
             CrashOverlay.Visibility = Visibility.Visible;
         }
     }
@@ -76,6 +79,7 @@ public partial class RuntimeAndRecoveryPitfallView : UserControl, IDisposable
     private void RecoverPage()
     {
         CrashOverlay.Visibility = Visibility.Collapsed;
+        Browser.Visibility = Visibility.Visible;
         Browser.CoreWebView2?.Navigate(_homeUrl);
         Log($"[自动恢复完成] 已重新导航至 {_homeUrl}");
     }

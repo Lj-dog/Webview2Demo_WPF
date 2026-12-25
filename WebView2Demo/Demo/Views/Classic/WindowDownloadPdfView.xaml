@@ -18,7 +18,7 @@
             </StackPanel>
         </Border>
 
-        <Border Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
+        <Border Grid.Row="1" Style="{StaticResource DemoCardStyle}" Padding="10" Margin="0,0,0,8">
             <WrapPanel VerticalAlignment="Center">
                 <TextBlock Text="NewWindowRequested 策略：" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,6,0" />
                 <ComboBox x:Name="CmbNewWindowPolicy" Width="210" SelectedIndex="0" Margin="0,0,12,0" VerticalAlignment="Center">
@@ -29,7 +29,8 @@
                 <CheckBox x:Name="ChkSilentDownload" Content="静默重定向下载到导出目录" IsChecked="True" Margin="0,0,12,0" VerticalAlignment="Center" />
                 <Button Content="截图预览 (CapturePreview)" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,0" Click="BtnCapture_Click" />
                 <Button Content="静默导出 PDF" Style="{StaticResource SuccessButtonStyle}" Margin="0,0,8,0" Click="BtnExportPdf_Click" />
-                <Button Content="打开导出目录" Style="{StaticResource SecondaryButtonStyle}" Click="BtnOpenOutput_Click" />
+                <Button Content="打开导出目录" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" Click="BtnOpenOutput_Click" />
+                <Button Content="回到测试页" Style="{StaticResource SecondaryButtonStyle}" Click="BtnResetPage_Click" />
             </WrapPanel>
         </Border>
 
